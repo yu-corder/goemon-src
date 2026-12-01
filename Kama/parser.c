@@ -180,6 +180,10 @@ static Node* parse_primary() {
         node = new_str_node(t->str, &t->length);
     } else if (t->kind == TK_BOOL) {
         node = new_bool_node(t->bool_val);
+    } else {
+        fprintf(stderr,
+            "[Line: %d]Unexpected token %s\n", t->line, token_name(t->kind));
+        exit(1);
     }
     return node;
 }
