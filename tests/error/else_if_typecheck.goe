@@ -1,0 +1,7 @@
+if (false) {
+    print 5;
+} else if (true) {
+    print 5 + "aiueo";
+} else {
+    print 5;
+}
