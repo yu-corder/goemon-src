@@ -59,6 +59,9 @@ static bool type_check_return(Node* node, TypeKind kind) {
         switch (node->kind) {
             case ND_IF: {
                 type_check_return(node->body, kind);
+                if (node->else_stmt) {
+                    type_check_return(node->else_stmt, kind);
+                }
                 break;
             }
             case ND_WHILE: {
