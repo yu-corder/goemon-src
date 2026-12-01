@@ -1,0 +1,11 @@
+function f(int a) {
+    if (a > 0) {
+        print "pos";
+        return ;
+    }
+    print "neg";
+}
+
+f(1);
+f(0);
+print "end";

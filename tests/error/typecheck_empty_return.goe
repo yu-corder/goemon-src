@@ -1,0 +1,5 @@
+function int f() {
+    return ;
+}
+
+print f();
