@@ -482,6 +482,9 @@ static Node* parse_statement() {
             return parse_function();
         }
         case TK_RET: {
+            if (tokens[pos].kind == TK_SEMI) {
+                return new_unary_node(ND_RET, NULL);
+            }
             Node *rhs = parse_evaluation();
             return new_unary_node(ND_RET, rhs);
         }
