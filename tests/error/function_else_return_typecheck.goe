@@ -1,0 +1,8 @@
+function int f(int a) {
+    if (a < 1) {
+        return 1;
+    } else {
+        return "aiueo";
+    }
+    return 0;
+}
