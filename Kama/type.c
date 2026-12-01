@@ -202,6 +202,9 @@ static TypeKind type_check(Node* node) {
             enter_scope();
             type_check(node->condition);
             type_check_program(node->body);
+            if (node->else_stmt) {
+                type_check_program(node->else_stmt);
+            }
             leave_scope();
             return TY_VOID;
         }
