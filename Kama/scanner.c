@@ -117,7 +117,7 @@ void tokenize (char *p) {
             continue;
         }
 
-        if (strncmp(p, "while", 5) == 0 && (isspace(p[5]) || p[5] == '\0')) {
+        if (strncmp(p, "while", 5) == 0 && (isspace(p[5]) || p[5] == '\0' || p[5] == '(')) {
             p = scan_token(p, TK_WHILE, 5);
             continue;
         }
@@ -132,7 +132,7 @@ void tokenize (char *p) {
             continue;
         }
 
-        if (strncmp(p, "for", 3) == 0 && (isspace(p[3]) || p[3] == '\0')) {
+        if (strncmp(p, "for", 3) == 0 && (isspace(p[3]) || p[3] == '\0' || p[3] == '(')) {
             p = scan_token(p, TK_FOR, 3);
             continue;
         }
