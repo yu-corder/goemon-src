@@ -1,0 +1,5 @@
+function void addPrint(int a, int b) {
+    print a + b;
+}
+
+addPrint(100, 500, 900);
