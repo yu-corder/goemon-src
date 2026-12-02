@@ -169,6 +169,11 @@ void tokenize (char *p) {
             continue;
         }
 
+        if (strncmp(p, "void", 4) == 0 && (isspace(p[4]) || p[4] == '\0')) {
+            p = scan_token(p, TK_VOID, 4);
+            continue;
+        }
+
         if (strncmp(p, "str", 3) == 0 && (isspace(p[3]) || p[3] == '\0' || p[3] == '[')) {
             p += 3;
             tokens[token_count].line = line;
