@@ -107,12 +107,12 @@ void tokenize (char *p) {
             continue;
         }
 
-        if (strncmp(p, "if", 2) == 0 && (isspace(p[2]) || p[2] == '\0')) {
+        if (strncmp(p, "if", 2) == 0 && (isspace(p[2]) || p[2] == '\0' || p[2] == '(')) {
             p = scan_token(p, TK_IF, 2);
             continue;
         }
 
-        if (strncmp(p, "else", 4) == 0 && (isspace(p[4]) || p[4] == '\0')) {
+        if (strncmp(p, "else", 4) == 0 && (isspace(p[4]) || p[4] == '\0' || p[4] == '{')) {
             p = scan_token(p, TK_ELSE, 4);
             continue;
         }
