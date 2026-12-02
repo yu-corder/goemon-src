@@ -1,9 +1,7 @@
-#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#include "resolver.h"
 #include "codegen.h"
 #include "type.h"
 #include "kama_string.h"

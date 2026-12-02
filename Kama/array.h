@@ -2,7 +2,6 @@
 #define ARRAY_H
 
 #include "type.h"
-#include <stdbool.h>
 
 typedef struct {
     int length;

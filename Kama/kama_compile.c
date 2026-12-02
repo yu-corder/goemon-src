@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
 #include <stdbool.h>
 #include "token.h"
 #include "scanner.h"
@@ -9,7 +8,6 @@
 #include "ast.h"
 #include "parser.h"
 #include "resolver.h"
-#include "opcode.h"
 #include "header.h"
 #include "codegen.h"
 #include "symbol.h"

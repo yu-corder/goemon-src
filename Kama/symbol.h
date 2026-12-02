@@ -1,7 +1,6 @@
 #ifndef SYMBOL_H
 #define SYMBOL_H
 #include <stdbool.h>
-#include "ast.h"
 #include "type.h"
 
 typedef struct {
