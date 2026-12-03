@@ -142,7 +142,7 @@ void tokenize (char *p) {
             continue;
         }
 
-        if (strncmp(p, "return", 6) == 0 && (isspace(p[6]) || p[6] == '\0')) {
+        if (strncmp(p, "return", 6) == 0 && (isspace(p[6]) || p[6] == '\0' || p[6] == ';' || p[6] == '(')) {
             p = scan_token(p, TK_RET, 6);
             continue;
         }
