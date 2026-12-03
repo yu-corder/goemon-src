@@ -221,12 +221,12 @@ void tokenize (char *p) {
             continue;
         }
 
-        if (strncmp(p, "true", 4) == 0 && (isspace(p[4]) || p[4] == '\0' || p[4] == ';' || p[4] == ')')) {
+        if (strncmp(p, "true", 4) == 0 && (isspace(p[4]) || p[4] == '\0' || p[4] == ';' || p[4] == ')' || p[4] == ',')) {
             p = scan_bool_token(p, 4, true);
             continue;
         }
 
-        if (strncmp(p, "false", 5) == 0 && (isspace(p[5]) || p[5] == '\0' || p[5] == ';' || p[5] == ')')) {
+        if (strncmp(p, "false", 5) == 0 && (isspace(p[5]) || p[5] == '\0' || p[5] == ';' || p[5] == ')' || p[5] == ',')) {
             p = scan_bool_token(p, 5, false);
             continue;
         }
