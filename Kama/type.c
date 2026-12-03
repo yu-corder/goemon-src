@@ -199,6 +199,15 @@ static TypeKind type_check(Node* node) {
         case ND_NE: {
             return type_check_expression(node);
         }
+        case ND_INC: {
+            if (node->lhs->type != TY_INT) {
+                fprintf(stderr,
+                    "Increment operator requires INT but got %s\n",
+                    type_name(node->lhs->type));
+                exit(1);
+            }
+            return TY_VOID;
+        }
         case ND_IF: {
             enter_scope();
             type_check(node->condition);
