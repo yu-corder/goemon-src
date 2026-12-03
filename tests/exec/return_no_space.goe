@@ -1,0 +1,15 @@
+function void show(int a) {
+    if (a > 0) {
+        print "pos";
+        return;
+    }
+    print "neg";
+}
+
+function int add(int a, int b) {
+    return(a + b);
+}
+
+show(1);
+show(0);
+print add(10, 20);
