@@ -1,0 +1,6 @@
+function void f() {
+    bool b = true;
+    b++;
+}
+
+f();
