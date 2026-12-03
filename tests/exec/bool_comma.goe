@@ -1,0 +1,9 @@
+function int pick(bool flag, int a, int b) {
+    if (flag) {
+        return a;
+    }
+    return b;
+}
+
+print pick(true, 1, 2);
+print pick(false,3, 4);
