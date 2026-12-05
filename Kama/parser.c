@@ -165,6 +165,7 @@ static Node* parse_primary() {
             next_token();
             Node *var = new_var_node(t->str, &t->length);
             node = new_unary_node(ND_INC, var);
+            expect(TK_SEMI);
         } else if (tokens[pos].kind == TK_LBRACKET) {
             next_token();
             Node *index = parse_evaluation();
