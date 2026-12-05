@@ -160,7 +160,7 @@ void tokenize (char *p) {
                     tokens[token_count].length = strtol(p, &p, 10);
                 }
                 if (*p == ']') p++;
-                tokens[token_count].type = TY_INT;
+                tokens[token_count].type = TY_INT_ARRAY;
                 tokens[token_count].kind = TK_ARRAY;
             } else {
                 tokens[token_count].kind = TK_INT;
@@ -189,7 +189,7 @@ void tokenize (char *p) {
                     tokens[token_count].length = strtol(p, &p, 10);
                 }
                 if (*p == ']') p++;
-                tokens[token_count].type = TY_STRING;
+                tokens[token_count].type = TY_STRING_ARRAY;
                 tokens[token_count].kind = TK_ARRAY;
             } else {
                 tokens[token_count].kind = TK_STRING_TYPE;
@@ -212,7 +212,7 @@ void tokenize (char *p) {
                     tokens[token_count].length = strtol(p, &p, 10);
                 }
                 if (*p == ']') p++;
-                tokens[token_count].type = TY_BOOL;
+                tokens[token_count].type = TY_BOOL_ARRAY;
                 tokens[token_count].kind = TK_ARRAY;
             } else {
                 tokens[token_count].kind = TK_BOOL_TYPE;

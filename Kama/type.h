@@ -7,6 +7,8 @@ typedef enum {
     TY_STRING,
     TY_BOOL,
     TY_INT_ARRAY,
+    TY_BOOL_ARRAY,
+    TY_STRING_ARRAY,
 } TypeKind;
 
 typedef struct Node Node;

@@ -18,6 +18,15 @@ static void type_check_program(Node *program) {
 
 }
 
+static TypeKind element_type(TypeKind array_type) {
+    switch(array_type) {
+        case TY_INT_ARRAY: return TY_INT;
+        case TY_STRING_ARRAY: return TY_STRING;
+        case TY_BOOL_ARRAY: return TY_BOOL;
+        default: return TY_VOID;
+    }
+}
+
 void type_check_program_entry(Node *program) {
     type_check_program(program);
     free_all_function_table();
@@ -138,7 +147,7 @@ static TypeKind type_check(Node* node) {
             return node->type;
         }
         case ND_ASSIGN_ARRAY: {
-            TypeKind lhs = type_check(node->lhs);
+            TypeKind lhs = element_type(type_check(node->lhs));
             TypeKind rhs = type_check(node->rhs);
 
             if (lhs != rhs) {
@@ -157,6 +166,10 @@ static TypeKind type_check(Node* node) {
             return node->type;   
         }
         case ND_ARRAY: {
+            TypeKind elem = element_type(node->type);
+            if (elem != TY_VOID) {
+                node->type = elem;
+            }
             return node->type;
         }
         case ND_VAR: {
