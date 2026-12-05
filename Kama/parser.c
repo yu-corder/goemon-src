@@ -390,6 +390,7 @@ static Node* parse_statement() {
     switch(t->kind) {
         case TK_PRINT: {
             Node *rhs = parse_evaluation();
+            expect(TK_SEMI);
             return new_unary_node(ND_PRINT, rhs);
         }
         case TK_INT: {
