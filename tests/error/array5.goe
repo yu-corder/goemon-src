@@ -1,0 +1,6 @@
+function void f() {
+    bool[2] flags;
+    flags = true;
+}
+
+f();

@@ -1,0 +1,3 @@
+str[3] texts;
+
+texts++;
