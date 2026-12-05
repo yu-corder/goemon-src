@@ -101,6 +101,7 @@ const char* type_name(TypeKind kind) {
         case TY_INT: return "INT";
         case TY_STRING: return "STRING";
         case TY_BOOL: return "BOOL";
+        case TY_VOID: return "VOID";
         default: return "UNKNOWN";
     }
 }
