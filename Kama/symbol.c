@@ -276,7 +276,8 @@ void insert_function(char *name, Node *params, int address, int depth, TypeKind 
 
     for (int i = 0; i < function_table[depth].function_count; i++) {
         if (strcmp(function_table[depth].name[i], name) == 0) {
-            return;
+            fprintf(stderr, "Duplicate function: %s\n", name);
+            exit(1);
         }
     }
 
