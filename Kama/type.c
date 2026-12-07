@@ -60,6 +60,20 @@ static TypeKind type_check_expression(Node* node) {
     return TY_INT;
 }
 
+static TypeKind type_check_comparison(Node* node) {
+    TypeKind lhs = type_check(node->lhs);
+    TypeKind rhs = type_check(node->rhs);
+
+    if (lhs != TY_INT || rhs != TY_INT) {
+        fprintf(stderr,
+            "Expected: %s\n", type_name(TY_INT));
+        exit(1);
+    }
+
+    node->type = TY_BOOL;
+    return TY_BOOL;
+}
+
 static bool type_check_return(Node* node, TypeKind kind) {
     bool has_return = false;
     while (node) {
@@ -195,22 +209,22 @@ static TypeKind type_check(Node* node) {
             return type_check_expression(node);
         }
         case ND_LT: {
-            return type_check_expression(node);
+            return type_check_comparison(node);
         }
         case ND_LE: {
-            return type_check_expression(node);
+            return type_check_comparison(node);
         }
         case ND_GT: {
-            return type_check_expression(node);
+            return type_check_comparison(node);
         }
         case ND_GE: {
-            return type_check_expression(node);
+            return type_check_comparison(node);
         }
         case ND_EQ: {
-            return type_check_expression(node);
+            return type_check_comparison(node);
         }
         case ND_NE: {
-            return type_check_expression(node);
+            return type_check_comparison(node);
         }
         case ND_INC: {
             if (node->lhs->type != TY_INT) {
