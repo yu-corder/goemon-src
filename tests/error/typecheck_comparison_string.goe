@@ -1,0 +1,3 @@
+str s = "hello";
+
+bool b = s < 1;

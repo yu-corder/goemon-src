@@ -1,0 +1,13 @@
+bool b = 1 < 2;
+print b;
+print "\n";
+
+print 1 <= 1;
+print "\n";
+print 1 > 2;
+print "\n";
+print 2 >= 3;
+print "\n";
+print 5 == 5;
+print "\n";
+print 5 != 5;
