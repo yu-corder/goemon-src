@@ -1,0 +1,6 @@
+function void f() {
+    int y = 1;
+    str y = "hello";
+}
+
+f();
