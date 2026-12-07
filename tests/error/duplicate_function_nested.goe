@@ -1,0 +1,13 @@
+function void outer() {
+    function void inner() {
+        print 1;
+    }
+
+    function void inner() {
+        print 2;
+    }
+
+    inner();
+}
+
+outer();

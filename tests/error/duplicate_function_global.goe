@@ -1,0 +1,9 @@
+function void f() {
+    print 1;
+}
+
+function int f(int a) {
+    return a;
+}
+
+f();

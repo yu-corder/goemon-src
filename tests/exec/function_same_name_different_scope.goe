@@ -1,0 +1,16 @@
+function void first() {
+    function void helper() {
+        print 1;
+    }
+    helper();
+}
+
+function void second() {
+    function void helper() {
+        print 2;
+    }
+    helper();
+}
+
+first();
+second();
