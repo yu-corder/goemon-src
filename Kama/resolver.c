@@ -91,6 +91,11 @@ static void resolution_variable(Node* node, bool allow_create, TypeKind* type) {
             node->type = g_var.type;
             return;
         } else {
+
+            if (allow_create) {
+                fprintf(stderr, "Duplicate variable: %s\n", node->name);
+                exit(1);
+            }
             
             node->address = addr;
             node->depth = find_depth;
@@ -112,6 +117,9 @@ static void resolution_variable(Node* node, bool allow_create, TypeKind* type) {
             }
 
             fprintf(stderr, "Undefined variable: %s\n", node->name);
+            exit(1);
+        } else if (allow_create) {
+            fprintf(stderr, "Duplicate variable: %s\n", node->name);
             exit(1);
         }
 
