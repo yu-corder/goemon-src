@@ -74,6 +74,28 @@ static TypeKind type_check_comparison(Node* node) {
     return TY_BOOL;
 }
 
+static TypeKind type_check_equality(Node* node) {
+    TypeKind lhs = type_check(node->lhs);
+    TypeKind rhs = type_check(node->rhs);
+
+    if (lhs != rhs) {
+        fprintf(stderr,
+            "Equality operator requires same types but got %s and %s\n",
+            type_name(lhs), type_name(rhs));
+        exit(1);
+    }
+
+    if (lhs != TY_INT && lhs != TY_BOOL) {
+        fprintf(stderr,
+            "Equality operator does not support %s\n",
+            type_name(lhs));
+        exit(1);
+    }
+
+    node->type = TY_BOOL;
+    return TY_BOOL;
+}
+
 static bool type_check_return(Node* node, TypeKind kind) {
     bool has_return = false;
     while (node) {
@@ -221,10 +243,10 @@ static TypeKind type_check(Node* node) {
             return type_check_comparison(node);
         }
         case ND_EQ: {
-            return type_check_comparison(node);
+            return type_check_equality(node);
         }
         case ND_NE: {
-            return type_check_comparison(node);
+            return type_check_equality(node);
         }
         case ND_INC: {
             if (node->lhs->type != TY_INT) {
