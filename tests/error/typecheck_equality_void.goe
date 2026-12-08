@@ -1,0 +1,4 @@
+function void f() {
+}
+
+bool b = f() == f();

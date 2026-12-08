@@ -1,0 +1,4 @@
+str s = "hello";
+str t = "hello";
+
+bool b = s == t;

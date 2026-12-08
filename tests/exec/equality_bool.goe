@@ -1,0 +1,16 @@
+bool b = true;
+
+if (b == true) {
+    print "a";
+}
+
+if (b != false) {
+    print "b";
+}
+
+if (b == false) {
+    print "c";
+}
+
+print "\n";
+print b != true;
