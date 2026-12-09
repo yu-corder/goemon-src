@@ -1,0 +1,9 @@
+function void f() {
+    if (false) {
+        print 1;
+    } else if (0) {
+        print 2;
+    }
+}
+
+f();
