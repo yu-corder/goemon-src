@@ -148,7 +148,7 @@ static Node* parse_primary() {
     Token *t = next_token();
     Node *node = NULL;
     if (t->kind == TK_LPAREN) {
-        node = parse_expression();
+        node = parse_evaluation();
         next_token();
         return node;
     }
