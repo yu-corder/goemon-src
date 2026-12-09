@@ -1,5 +1,5 @@
 function test(int a) {
-    if (1) {
+    if (true) {
         a = 200;
     }
 

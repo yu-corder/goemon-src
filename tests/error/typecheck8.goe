@@ -1,6 +1,6 @@
 int num = 500;
 
-if (1) {
+if (true) {
     num = 900;
     num = "aiueo";
 }

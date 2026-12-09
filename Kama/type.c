@@ -259,7 +259,11 @@ static TypeKind type_check(Node* node) {
         }
         case ND_IF: {
             enter_scope();
-            type_check(node->condition);
+            if (type_check(node->condition) != TY_BOOL) {
+                fprintf(stderr,
+                    "Expected: BOOL\n");
+                exit(1);
+            }
             type_check_program(node->body);
             if (node->else_stmt) {
                 type_check_program(node->else_stmt);

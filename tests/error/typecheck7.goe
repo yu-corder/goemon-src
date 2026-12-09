@@ -1,6 +1,6 @@
 str text = "aiueo";
 
-if (1) {
+if (true) {
     text = "kakikukeko";
     text = 500;
 }

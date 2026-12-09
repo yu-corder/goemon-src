@@ -2,7 +2,7 @@ int a = 1500;
 
 str text = "aiueo";
 
-if (1) {
+if (true) {
     a = "nananna";
 }
 

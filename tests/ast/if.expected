@@ -1,6 +1,6 @@
   [IF]
     [CONDITION]
-      [NUM] val=1
+      [BOOL] val=true
     [THEN]
       [PRINT]
         [NUM] val=1
@@ -8,13 +8,13 @@
     [NUM] val=999
   [IF]
     [CONDITION]
-      [NUM] val=1
+      [BOOL] val=true
     [THEN]
       [PRINT]
         [NUM] val=2
   [IF]
     [CONDITION]
-      [NUM] val=0
+      [BOOL] val=false
     [THEN]
       [PRINT]
         [NUM] val=3
@@ -32,14 +32,14 @@
     [ELSE]
       [IF]
         [CONDITION]
-          [NUM] val=0
+          [BOOL] val=false
         [THEN]
           [PRINT]
             [NUM] val=6
         [ELSE]
           [IF]
             [CONDITION]
-              [NUM] val=0
+              [BOOL] val=false
             [THEN]
               [IF]
                 [CONDITION]

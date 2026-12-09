@@ -1,6 +1,6 @@
   [IF]
     [CONDITION]
-      [NUM] val=1
+      [BOOL] val=true
     [THEN]
       [PRINT]
         [STR] val=Hello World1

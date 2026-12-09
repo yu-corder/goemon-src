@@ -1,6 +1,6 @@
 int a = 1;
 print a;
-if (1) {
+if (true) {
     a = 2;
     print a;
 }
@@ -12,7 +12,7 @@ int c = 0;
 while (c < 3) {
     print c;
     c++;
-    if (1) {
+    if (true) {
         print c;
     }
 }
