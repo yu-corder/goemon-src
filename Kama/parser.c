@@ -488,6 +488,11 @@ static Node* parse_statement() {
             Node *rhs = parse_evaluation();
             return new_unary_node(ND_RET, rhs);
         }
+        case TK_ELSE: {
+            fprintf(stderr,
+                "[Line: %d]else without if\n", t->line);
+            exit(1);
+        }
         default:
             return NULL;
     }
