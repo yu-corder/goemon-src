@@ -1,0 +1,5 @@
+function void f() {
+    int x = 1;
+}
+
+print f();
