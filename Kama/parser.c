@@ -90,44 +90,50 @@ static void expect(TokenKind kind) {
     }
 }
 
+static void append_node(Node **head, Node **tail, Node *node) {
+    if (node == NULL) return;
+
+    if (*head == NULL) {
+        *head = node;
+    } else {
+        (*tail)->next = node;
+    }
+    *tail = node;
+}
+
+static TypeKind param_type(Token *t) {
+    switch (t->kind) {
+        case TK_INT:
+            return TY_INT;
+        case TK_STRING_TYPE:
+            return TY_STRING;
+        case TK_BOOL_TYPE:
+            return TY_BOOL;
+        default:
+            fprintf(stderr,
+                "[Line: %d]Expected parameter type but got %s\n",
+                t->line, token_name(t->kind));
+            exit(1);
+    }
+}
+
 static Node* parse_statement_list(TokenKind kind) {
-    Node *stmt = NULL;
     Node *head = NULL;
     Node *tail = NULL;
+
     while (tokens[pos].kind != kind && tokens[pos].kind != TK_EOF) {
-        stmt = parse_statement();
-
-        if (!stmt) continue;
-
-        if (!head) {
-            head = stmt;
-            tail = stmt;
-        } else {
-            tail->next = stmt;
-            tail = stmt;
-        }
+        append_node(&head, &tail, parse_statement());
     }
 
     return head;
 }
 
 static Node* parse_argument_list(TokenKind kind) {
-    Node *stmt = NULL;
     Node *head = NULL;
     Node *tail = NULL;
 
     while (tokens[pos].kind != kind && tokens[pos].kind != TK_EOF) {
-        stmt = parse_evaluation();
-
-        if (!stmt) continue;
-
-        if (!head) {
-            head = stmt;
-            tail = stmt;
-        } else {
-            tail->next = stmt;
-            tail = stmt;
-        }
+        append_node(&head, &tail, parse_evaluation());
 
         if (!consume(TK_COMMA)) break;
     }
@@ -136,47 +142,21 @@ static Node* parse_argument_list(TokenKind kind) {
 }
 
 static Node* parse_param_list(TokenKind kind) {
-    Node *stmt = NULL;
     Node *head = NULL;
     Node *tail = NULL;
 
     while (tokens[pos].kind != kind && tokens[pos].kind != TK_EOF) {
-        TypeKind type = TY_INT;
-        if (tokens[pos].kind == TK_INT) {
-            type = TY_INT;
-        } else if (tokens[pos].kind == TK_BOOL_TYPE) {
-            type = TY_BOOL;
-        } else if (tokens[pos].kind == TK_STRING_TYPE) {
-            type = TY_STRING;
-        } else {
-            fprintf(stderr,
-                "[Line: %d]Expected parameter type but got %s\n",
-                tokens[pos].line, token_name(tokens[pos].kind));
-            exit(1);
-        }
-        next_token();
+        TypeKind type = param_type(next_token());
         Token *ident = expect_ident();
         Node *lhs = new_var_node(ident->str, &ident->length);
-        stmt = new_decl_no_assignment_node(ND_VAR_DECL, lhs, type);
+        append_node(&head, &tail,
+            new_decl_no_assignment_node(ND_VAR_DECL, lhs, type));
 
-        if (!stmt) continue;
-
-        if (!head) {
-            head = stmt;
-            tail = stmt;
-        } else {
-            tail->next = stmt;
-            tail = stmt;
-        }
-
-        if (!consume(TK_COMMA)) {
-            return head;
-        }
+        if (!consume(TK_COMMA)) break;
     }
 
     return head;
 }
-
 
 static Node* parse_binary(Node *lhs, NodeKind kind) {
     next_token();
