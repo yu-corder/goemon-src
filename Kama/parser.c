@@ -128,6 +128,18 @@ static Node* parse_statement_list(TokenKind kind) {
     return head;
 }
 
+static bool consume_comma(TokenKind end) {
+    if (!consume(TK_COMMA)) return false;
+
+    if (tokens[pos].kind == end) {
+        fprintf(stderr,
+            "[Line: %d]Trailing comma is not allowed\n",
+            tokens[pos].line);
+        exit(1);
+    }
+    return true;
+}
+
 static Node* parse_argument_list(TokenKind kind) {
     Node *head = NULL;
     Node *tail = NULL;
@@ -135,7 +147,7 @@ static Node* parse_argument_list(TokenKind kind) {
     while (tokens[pos].kind != kind && tokens[pos].kind != TK_EOF) {
         append_node(&head, &tail, parse_evaluation());
 
-        if (!consume(TK_COMMA)) break;
+        if (!consume_comma(kind)) break;
     }
 
     return head;
@@ -152,7 +164,7 @@ static Node* parse_param_list(TokenKind kind) {
         append_node(&head, &tail,
             new_decl_no_assignment_node(ND_VAR_DECL, lhs, type));
 
-        if (!consume(TK_COMMA)) break;
+        if (!consume_comma(kind)) break;
     }
 
     return head;
