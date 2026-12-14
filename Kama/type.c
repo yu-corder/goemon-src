@@ -212,7 +212,11 @@ static TypeKind type_check(Node* node) {
             return node->type;
         }
         case ND_PRINT: {
-            type_check(node->lhs);
+            TypeKind type = type_check(node->lhs);
+            if (type == TY_VOID) {
+                fprintf(stderr, "Cannot print a VOID value\n");
+                exit(1);
+            }
             return TY_VOID;
         }
         case ND_ADD: {
