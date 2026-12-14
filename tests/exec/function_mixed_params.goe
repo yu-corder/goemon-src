@@ -1,0 +1,9 @@
+function void show(str name, int age, bool active) {
+    print name;
+    print "\n";
+    print age;
+    print "\n";
+    print active;
+}
+
+show("goemon", 5, true);
