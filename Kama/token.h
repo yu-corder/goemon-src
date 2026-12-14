@@ -52,6 +52,7 @@ typedef enum {
     TK_BOOL_TYPE,
     TK_ARRAY,
     TK_VOID,
+    TK_COMMA,
     TK_EOF,
 } TokenKind;
 

@@ -15,7 +15,7 @@ function int test1() {
                                                         function int test15() {
                                                             function int test16() {
                                                                 function int test17() {
-                                                                    return 5001
+                                                                    return 5001;
                                                                 }
                                                                 return test17();
                                                             }

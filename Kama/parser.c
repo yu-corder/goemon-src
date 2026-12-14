@@ -128,6 +128,50 @@ static Node* parse_argument_list(TokenKind kind) {
             tail->next = stmt;
             tail = stmt;
         }
+
+        if (!consume(TK_COMMA)) break;
+    }
+
+    return head;
+}
+
+static Node* parse_param_list(TokenKind kind) {
+    Node *stmt = NULL;
+    Node *head = NULL;
+    Node *tail = NULL;
+
+    while (tokens[pos].kind != kind && tokens[pos].kind != TK_EOF) {
+        TypeKind type = TY_INT;
+        if (tokens[pos].kind == TK_INT) {
+            type = TY_INT;
+        } else if (tokens[pos].kind == TK_BOOL_TYPE) {
+            type = TY_BOOL;
+        } else if (tokens[pos].kind == TK_STRING_TYPE) {
+            type = TY_STRING;
+        } else {
+            fprintf(stderr,
+                "[Line: %d]Expected parameter type but got %s\n",
+                tokens[pos].line, token_name(tokens[pos].kind));
+            exit(1);
+        }
+        next_token();
+        Token *ident = expect_ident();
+        Node *lhs = new_var_node(ident->str, &ident->length);
+        stmt = new_decl_no_assignment_node(ND_VAR_DECL, lhs, type);
+
+        if (!stmt) continue;
+
+        if (!head) {
+            head = stmt;
+            tail = stmt;
+        } else {
+            tail->next = stmt;
+            tail = stmt;
+        }
+
+        if (!consume(TK_COMMA)) {
+            return head;
+        }
     }
 
     return head;
@@ -165,7 +209,6 @@ static Node* parse_primary() {
             next_token();
             Node *var = new_var_node(t->str, &t->length);
             node = new_unary_node(ND_INC, var);
-            expect(TK_SEMI);
         } else if (tokens[pos].kind == TK_LBRACKET) {
             next_token();
             Node *index = parse_evaluation();
@@ -249,7 +292,7 @@ static Node* parse_function() {
 
     expect(TK_LPAREN);
 
-    Node *param_head = parse_statement_list(TK_RPAREN);
+    Node *param_head = parse_param_list(TK_RPAREN);
     expect(TK_RPAREN);
     expect(TK_LBRACE);
 
@@ -403,6 +446,7 @@ static Node* parse_statement() {
                 expect(TK_SEMI);
                 return new_decl_node(ND_VAR_DECL, lhs, rhs, TY_INT);
             } else {
+                expect(TK_SEMI);
                 return new_decl_no_assignment_node(ND_VAR_DECL, lhs, TY_INT);
             }
         }
@@ -415,6 +459,7 @@ static Node* parse_statement() {
                     "[Line: %d]Array size must be greater than 0\n", t->line);
                 exit(1);
             }
+            expect(TK_SEMI);
             return new_array_decl_node(ND_ARRAY_DECL, lhs, &t->length, t->type);
         }
         case TK_STRING_TYPE: {
@@ -426,6 +471,7 @@ static Node* parse_statement() {
                 expect(TK_SEMI);
                 return new_decl_node(ND_VAR_DECL, lhs, rhs, TY_STRING);
             } else {
+                expect(TK_SEMI);
                 return new_decl_no_assignment_node(ND_VAR_DECL, lhs, TY_STRING);
             }
         }
@@ -438,6 +484,7 @@ static Node* parse_statement() {
                 expect(TK_SEMI);
                 return new_decl_node(ND_VAR_DECL, lhs, rhs, TY_BOOL);
             } else {
+                expect(TK_SEMI);
                 return new_decl_no_assignment_node(ND_VAR_DECL, lhs, TY_BOOL);
             }
         }
@@ -455,12 +502,14 @@ static Node* parse_statement() {
                 expect(TK_ASSIGN);
                 Node *lhs = new_array_node(ND_ARRAY_STORE, index, t->str, &t->length);
                 Node *rhs = parse_evaluation();
-                
+                expect(TK_SEMI);
                 // Node *
                 return new_binary_node(ND_ASSIGN_ARRAY, lhs, rhs);
             } else {
                 prev_token();
-                return parse_evaluation();
+                Node *node = parse_evaluation();
+                expect(TK_SEMI);
+                return node;
             }
         }
         case TK_IF: {
@@ -470,9 +519,11 @@ static Node* parse_statement() {
             return parse_while();
         }
         case TK_BREAK: {
+            expect(TK_SEMI);
             return new_simple_node(ND_BREAK);
         }
         case TK_CONTINUE: {
+            expect(TK_SEMI);
             return new_simple_node(ND_CONTINUE);
         }
         case TK_FOR: {
@@ -482,10 +533,11 @@ static Node* parse_statement() {
             return parse_function();
         }
         case TK_RET: {
-            if (tokens[pos].kind == TK_SEMI) {
+            if (consume(TK_SEMI)) {
                 return new_unary_node(ND_RET, NULL);
             }
             Node *rhs = parse_evaluation();
+            expect(TK_SEMI);
             return new_unary_node(ND_RET, rhs);
         }
         case TK_ELSE: {
@@ -494,7 +546,9 @@ static Node* parse_statement() {
             exit(1);
         }
         default:
-            return NULL;
+            fprintf(stderr,
+                "[Line: %d]Unexpected token %s\n", t->line, token_name(t->kind));
+            exit(1);
     }
 }
 

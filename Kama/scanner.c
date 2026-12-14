@@ -241,6 +241,11 @@ void tokenize (char *p) {
             continue;
         }
 
+        if (*p == ',') {
+            p = scan_token(p, TK_COMMA, 1);
+            continue;
+        }
+
         if (*p == '{') {
             p = scan_token(p, TK_LBRACE, 1);
             continue;
