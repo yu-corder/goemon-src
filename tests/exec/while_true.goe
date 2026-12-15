@@ -1,0 +1,10 @@
+int i = 0;
+
+while (true) {
+    i++;
+    if (i == 3) {
+        break;
+    }
+}
+
+print i;
