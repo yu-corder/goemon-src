@@ -1,0 +1,7 @@
+for (int i = 0; true; i++) {
+    print i;
+    print "\n";
+    if (i == 999) {
+        break;
+    }
+}
