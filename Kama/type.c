@@ -277,7 +277,11 @@ static TypeKind type_check(Node* node) {
         }
         case ND_WHILE: {
             enter_scope();
-            type_check(node->condition);
+            if (type_check(node->condition) != TY_BOOL) {
+                fprintf(stderr,
+                    "Expected: BOOL\n");
+                exit(1);
+            }
             type_check_program(node->body);
             leave_scope();
             return TY_VOID;
@@ -285,7 +289,11 @@ static TypeKind type_check(Node* node) {
         case ND_FOR: {
             enter_scope();
             type_check(node->init);
-            type_check(node->condition);
+            if (type_check(node->condition) != TY_BOOL) {
+                fprintf(stderr,
+                    "Expected: BOOL\n");
+                exit(1);
+            }
             type_check(node->update);
             type_check_program(node->body);
             leave_scope();
