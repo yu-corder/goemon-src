@@ -185,7 +185,7 @@ static Node* parse_primary() {
     Node *node = NULL;
     if (t->kind == TK_LPAREN) {
         node = parse_evaluation();
-        next_token();
+        expect(TK_RPAREN);
         return node;
     }
     
@@ -195,7 +195,7 @@ static Node* parse_primary() {
         if (tokens[pos].kind == TK_LPAREN) {
             next_token();
             Node *arg_head = parse_argument_list(TK_RPAREN);
-            if (tokens[pos].kind == TK_RPAREN) next_token();
+            expect(TK_RPAREN);
             node =  new_call_node(ND_CALL, t->str, arg_head, &t->length);
         } else if (tokens[pos].kind == TK_INC) {
             next_token();

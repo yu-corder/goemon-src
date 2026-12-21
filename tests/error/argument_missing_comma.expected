@@ -1,1 +1,1 @@
-Error at line 5: Expected TK_SEMI but got TK_NUMBER
+Error at line 5: Expected TK_RPAREN but got TK_NUMBER
