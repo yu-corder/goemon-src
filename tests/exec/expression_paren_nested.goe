@@ -1,0 +1,7 @@
+function int add(int a, int b) {
+    return a + b;
+}
+
+print ((1 + 2) * (3 + 4));
+print "\n";
+print add((1 + 2), add(3, 4));
